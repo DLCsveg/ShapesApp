@@ -1,0 +1,29 @@
+﻿<Window x:Class="ShapesApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Геометрические фигуры (Factory Method)" 
+        Height="450" Width="600">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
+            <TextBlock Text="Цвет: " 
+                       VerticalAlignment="Center" 
+                       FontSize="16" 
+                       Margin="0,0,10,0"/>
+            <ComboBox ItemsSource="{Binding Colors}" 
+                      SelectedItem="{Binding SelectedColor}"
+                      Width="150" 
+                      FontSize="14"/>
+        </StackPanel>
+
+        <ListBox Grid.Row="1" 
+                 ItemsSource="{Binding Shapes}"
+                 DisplayMemberPath="Draw" 
+                 Margin="0,15,0,0"
+                 FontSize="16"/>
+    </Grid>
+</Window>
